@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* Ocean Blue Serenity: change a color here and the whole app follows. */
+@theme {
+  --color-ocean-50: #f5f7fb; /* page background */
+  --color-ocean-100: #d8f5ee; /* soft surfaces */
+  --color-ocean-200: #d9e2ea; /* borders */
+  --color-ocean-400: #62a8c4; /* accents */
+  --color-ocean-500: #007366; /* main buttons */
+  --color-ocean-600: #005a52; /* button hover */
+  --color-ocean-800: #10263c; /* titles */
+  --color-ocean-900: #123446; /* text */
+}
+
+body {
+  @apply bg-ocean-50 text-ocean-900 antialiased;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.blueprint {
+  background-image:
+    linear-gradient(125deg, #10263c 15%, transparent),
+    repeating-radial-gradient(
+      ellipse at 110% 115%,
+      #3eedd44a 1px,
+      transparent 2px 15px
+    );
+}
+.manager {
+  font-size: 14px;
+  color: #172a41;
+  .wrap {
+    width: min(1080px, 92%);
+    margin: auto;
+  }
+  header {
+    background: #10263c;
+    color: white;
+  }
+  header strong {
+    font-size: 19px;
+    letter-spacing: -0.6px;
+  }
+  header svg {
+    color: #67efc5;
+  }
+  header button {
+    border-color: #435469;
+    color: white;
+  }
+  header button:hover {
+    background: #203d55;
+  }
+  .strip,
+  strong,
+  button,
+  nav,
+  .actions,
+  i,
+  .tools label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .strip {
+    justify-content: space-between;
+    padding-block: 18px;
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 730;
+    letter-spacing: -1.3px;
+    margin: 42px 0 24px;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+  }
+  button {
+    padding: 10px 14px;
+    border: 1px solid #dae1ea;
+    border-radius: 9px;
+    font-weight: 600;
+    justify-content: center;
+  }
+  button svg {
+    width: 17px;
+    height: 17px;
+  }
+  button:hover {
+    background: #edf4f7;
+  }
+  nav {
+    margin-bottom: 23px;
+    gap: 18px;
+  }
+  nav button {
+    flex: 1;
+    background: white;
+    justify-content: start;
+    font-size: 16px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+  nav svg {
+    width: 23px;
+    height: 23px;
+  }
+  nav b {
+    margin-left: auto;
+    font-size: 15px;
+  }
+  nav [aria-pressed="true"] {
+    background: #e1f8f1;
+    border-color: #008573;
+    color: #006655;
+    box-shadow: inset 0 0 0 1px #008573;
+  }
+  nav [aria-pressed="true"] b {
+    background: #007366;
+    color: white;
+  }
+  section,
+  dialog {
+    background: white;
+    border: 1px solid #dfe5ec;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #13335506;
+    overflow: hidden;
+  }
+  section {
+    margin-bottom: 50px;
+  }
+  .tools {
+    padding: 22px;
+    flex-wrap: wrap;
+  }
+  .tools label {
+    margin-right: auto;
+    width: min(370px, 100%);
+    position: relative;
+  }
+  .tools label svg {
+    position: absolute;
+    left: 12px;
+    width: 18px;
+    color: #67788a;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced9e4;
+    border-radius: 9px;
+    font-weight: 400;
+  }
+  .tools input {
+    padding-left: 39px;
+  }
+  .primary {
+    background: #007366;
+    color: white;
+    border-color: transparent;
+  }
+  .primary:hover {
+    background: #00584f;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 39% 18% 1fr 94px;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid #e9edf3;
+    color: #506074;
+    overflow-wrap: anywhere;
+  }
+  .line > * {
+    min-width: 0;
+    padding-right: 8px;
+  }
+  .line strong {
+    font-size: 15px;
+    color: #172a41;
+    font-weight: 630;
+    gap: 14px;
+  }
+  .line small {
+    display: block;
+    color: #63758a;
+    font-weight: 400;
+  }
+  .headings {
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 650;
+    padding-block: 12px;
+  }
+  .headings span:last-child {
+    text-align: right;
+  }
+  b {
+    background: #eef2f7;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 550;
+  }
+  i {
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  i svg {
+    width: 22px;
+  }
+  .tone1 {
+    color: #6953b7;
+    background: #efeaff;
+  }
+  .tone2 {
+    color: #a45a19;
+    background: #fff0da;
+  }
+  .tone3 {
+    color: #2367af;
+    background: #e3f0ff;
+  }
+  .tone4 {
+    color: #007366;
+    background: #ddf8ef;
+  }
+  .tone0 {
+    color: #b54569;
+    background: #ffe8ef;
+  }
+  .actions {
+    justify-content: end;
+    padding: 0;
+  }
+  .line button {
+    padding: 9px;
+  }
+  .danger {
+    color: #bc3651;
+  }
+  .danger:hover {
+    background: #fff1f2;
+  }
+  .remove {
+    background: #b42340;
+    color: white;
+  }
+  dialog {
+    margin: auto;
+    width: min(450px, 94%);
+    padding: 0 24px 24px;
+    overflow: auto;
+  }
+  dialog::backdrop {
+    background: #0b203c75;
+    backdrop-filter: blur(3px);
+  }
+  dialog label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  dialog input,
+  dialog select {
+    margin-top: 5px;
+  }
+  dialog .actions {
+    margin-top: 22px;
+  }
+  @media (max-width: 740px) {
+    header strong {
+      font-size: 15px;
+    }
+    button {
+      padding: 9px;
+      font-size: 13px;
+    }
+    nav {
+      gap: 6px;
+    }
+    nav button {
+      flex-direction: column;
+      font-size: 13px;
+      padding: 12px 3px;
+      gap: 5px;
+    }
+    nav b {
+      margin: 0;
+    }
+    .tools {
+      padding: 14px;
+    }
+    .tools label {
+      width: 100%;
+    }
+    .line {
+      grid-template-columns: 1fr auto;
+      padding: 15px;
+      gap: 5px;
+    }
+    .line > span {
+      grid-column: 1;
+      font-size: 13px;
+      padding-left: 56px;
+    }
+    .actions {
+      grid-column: 2;
+      grid-row: 1/4;
+    }
+    .headings {
+      display: none;
+    }
+    h1 {
+      margin-top: 22px;
+    }
+  }
+}

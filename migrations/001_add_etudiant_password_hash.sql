@@ -1,0 +1,1 @@
+ALTER TABLE etudiants ADD (password_hash VARCHAR2(200 CHAR));

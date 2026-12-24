@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RESPONSABLE_KEY: ${RESPONSABLE_KEY:-}
+      DB_USER: ${DB_USER:-ProjectAtelierDB}
+      DB_PASSWORD: ${DB_PASSWORD:-ProjectAtelier}
+      DB_DSN: ${DB_DSN:-192.168.43.101:1521/FREEPDB1}
+      ETUDIANT_DB_USER: ${ETUDIANT_DB_USER:-etudiant_db}
+      ETUDIANT_DB_PASSWORD: ${ETUDIANT_DB_PASSWORD:-EtudiantPassword}
+      DB_POOL_MIN: ${DB_POOL_MIN:-1}
+      DB_POOL_MAX: ${DB_POOL_MAX:-5}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
