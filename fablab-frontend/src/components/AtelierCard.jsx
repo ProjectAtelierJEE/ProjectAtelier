@@ -36,7 +36,7 @@ export default function AtelierCard({ atelier, idEtudiant, onMessage }) {
   }
 
   async function inscrire(groupe) {
-    if (groupe.status === "FERME" || registeredGroupIds.has(groupe.id_groupe)
+    if (groupe.status === "FERMEE" || registeredGroupIds.has(groupe.id_groupe)
       || submittingGroupIds.has(groupe.id_groupe)) return;
 
     setSubmittingGroupIds((current) => new Set(current).add(groupe.id_groupe));
@@ -93,19 +93,21 @@ export default function AtelierCard({ atelier, idEtudiant, onMessage }) {
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge status={g.status} />
-                  <button
-                    onClick={() => inscrire(g)}
-                    disabled={g.status === "FERME" || registeredGroupIds.has(g.id_groupe)
-                      || submittingGroupIds.has(g.id_groupe)}
-                    className="rounded-lg bg-ocean-500 px-4 py-2 font-medium text-white
-                               hover:bg-ocean-600 disabled:cursor-not-allowed disabled:bg-slate-300"
-                  >
-                    {registeredGroupIds.has(g.id_groupe)
-                      ? "Déjà inscrit"
-                      : submittingGroupIds.has(g.id_groupe)
-                        ? "Inscription..."
-                        : g.places_disponibles > 0 ? "S'inscrire" : "Rejoindre l'attente"}
-                  </button>
+                  {g.status !== "FERMEE" && (
+                    <button
+                      onClick={() => inscrire(g)}
+                      disabled={registeredGroupIds.has(g.id_groupe)
+                        || submittingGroupIds.has(g.id_groupe)}
+                      className="rounded-lg bg-ocean-500 px-4 py-2 font-medium text-white
+                                 hover:bg-ocean-600 disabled:cursor-not-allowed disabled:bg-slate-300"
+                    >
+                      {registeredGroupIds.has(g.id_groupe)
+                        ? "Déjà inscrit"
+                        : submittingGroupIds.has(g.id_groupe)
+                          ? "Inscription..."
+                            : g.places_disponibles > 0 ? "S'inscrire" : "Rejoindre la liste d'attente"}
+                    </button>
+                  )}
                 </div>
               </li>
             ))}

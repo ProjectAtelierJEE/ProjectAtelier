@@ -5,7 +5,8 @@ const STATUS = {
   EN_ATTENTE: { label: "En attente",      style: "bg-amber-100 text-amber-800" },
   ANNULEE:    { label: "Annulée",         style: "bg-slate-200 text-slate-600" },
   OUVERT:     { label: "Ouvert",          style: "bg-ocean-100 text-ocean-800" },
-  FERME:      { label: "Inscriptions closes", style: "bg-slate-200 text-slate-600" },
+  OCCUPER:    { label: "Occupé",          style: "bg-amber-100 text-amber-800" },
+  FERMEE:     { label: "Inscriptions closes", style: "bg-slate-200 text-slate-600" },
 };
 
 export default function Badge({ status }) {

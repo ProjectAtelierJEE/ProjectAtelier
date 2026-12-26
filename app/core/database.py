@@ -57,7 +57,7 @@ class Database:
         self._pool.close()
 
 
-def init_databases(settings: Settings) -> tuple[Database, Database]:
+def init_databases(settings: Settings) -> tuple[Database, Database, Database]:
     main_db = Database(settings)
     etudiant_db = Database(
         user=settings.etudiant_db_user,
@@ -66,4 +66,11 @@ def init_databases(settings: Settings) -> tuple[Database, Database]:
         pool_min=settings.pool_min,
         pool_max=settings.pool_max,
     )
-    return main_db, etudiant_db
+    responsable_db = Database(
+        user=settings.responsable_db_user,
+        password=settings.responsable_db_password,
+        dsn=settings.db_dsn,
+        pool_min=settings.pool_min,
+        pool_max=settings.pool_max,
+    )
+    return main_db, etudiant_db, responsable_db

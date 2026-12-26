@@ -37,6 +37,11 @@ class GroupeService:
             if GroupeRepository(conn).fermer(id_groupe) == 0:
                 raise NotFoundError("Groupe introuvable")
 
+    def set_status(self, id_groupe: int, status: str) -> None:
+        with self._db.transaction() as conn:
+            if GroupeRepository(conn).set_status(id_groupe, status) == 0:
+                raise NotFoundError("Groupe introuvable")
+
     def _listing(self, id_groupe: int, method: str) -> list[dict]:
         with self._db.transaction() as conn:
             groupes = GroupeRepository(conn)

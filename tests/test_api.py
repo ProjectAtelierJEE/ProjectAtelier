@@ -11,10 +11,14 @@ from app.main import create_app
 
 
 class StubInscriptions:
+    def __init__(self):
+        self.cancelled_ids = []
+
     def inscrire(self, id_etudiant, id_groupe):
         return "EN_ATTENTE"
 
-    def annuler(self, id_etudiant, id_groupe):
+    def annuler(self, id_inscription):
+        self.cancelled_ids.append(id_inscription)
         raise NotFoundError("inscription introuvable")
 
     def mes_inscriptions(self, id_etudiant):
@@ -32,8 +36,14 @@ class StubAteliers:
 
 
 class StubGroupes:
+    def __init__(self):
+        self.status_updates = []
+
     def set_capacite(self, id_groupe, capacite):
         return None
+
+    def set_status(self, id_groupe, status):
+        self.status_updates.append((id_groupe, status))
 
 
 @pytest.fixture
@@ -43,6 +53,8 @@ def client(monkeypatch):
     app.dependency_overrides[deps.get_inscription_service] = lambda: StubInscriptions()
     app.dependency_overrides[deps.get_atelier_service] = lambda: StubAteliers()
     app.dependency_overrides[deps.get_groupe_service] = lambda: StubGroupes()
+    app.dependency_overrides[deps.get_responsable_atelier_service] = lambda: StubAteliers()
+    app.dependency_overrides[deps.get_responsable_groupe_service] = lambda: StubGroupes()
     return TestClient(app, headers={"Authorization": "Bearer test"})
 
 
@@ -58,10 +70,18 @@ def test_inscrire_returns_status(client):
     assert r.json() == {"statut": "EN_ATTENTE"}
 
 
-def test_annuler_not_found_is_404(client):
-    r = client.post("/inscriptions/annuler", json={"id_etudiant": 1, "id_groupe": 1})
+def test_annuler_passes_inscription_id_and_returns_404(client):
+    service = client.app.dependency_overrides[deps.get_inscription_service]()
+    client.app.dependency_overrides[deps.get_inscription_service] = lambda: service
+    r = client.post("/inscriptions/annuler", json={"id_inscription": 12})
     assert r.status_code == 404
     assert r.json()["detail"] == "inscription introuvable"
+    assert service.cancelled_ids == [12]
+
+
+def test_annuler_requires_inscription_id(client):
+    response = client.post("/inscriptions/annuler", json={"id_etudiant": 1, "id_groupe": 1})
+    assert response.status_code == 422
 
 
 def test_delete_atelier_conflict_is_409(client):
@@ -76,6 +96,20 @@ def test_waiting_position_exposed(client):
 def test_validation_rejects_bad_capacity(client):
     r = client.put("/groupes/1/capacite", json={"capacite": 0})
     assert r.status_code == 422
+
+
+@pytest.mark.parametrize("status", ["OUVERT", "FERMEE"])
+def test_manager_can_change_group_status(client, status):
+    service = client.app.dependency_overrides[deps.get_responsable_groupe_service]()
+    client.app.dependency_overrides[deps.get_responsable_groupe_service] = lambda: service
+    response = client.put("/groupes/1/status", json={"status": status})
+    assert response.status_code == 200
+    assert service.status_updates == [(1, status)]
+
+
+def test_group_status_rejects_unknown_value(client):
+    response = client.put("/groupes/1/status", json={"status": "PAUSE"})
+    assert response.status_code == 422
 
 
 @pytest.mark.parametrize("code,status", [(20001, 404), (20002, 409), (20003, 409), (2291, 400), (942, 500)])

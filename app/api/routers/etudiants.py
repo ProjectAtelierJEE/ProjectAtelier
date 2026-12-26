@@ -1,9 +1,7 @@
-from app.api.deps import MainDbDep
-from app.services.etudiant_service import EtudiantService
-from app.api.responsable import manager_only
 from fastapi import APIRouter
 
-from app.api.deps import EtudiantServiceDep, InscriptionServiceDep
+from app.api.deps import EtudiantServiceDep, InscriptionServiceDep, ResponsableEtudiantServiceDep
+from app.api.responsable import manager_only
 from app.schemas.etudiant import EtudiantUpdate, EtudiantCreate, EtudiantLogin, EtudiantOut
 from app.schemas.inscription import MonInscription
 
@@ -11,7 +9,7 @@ router = APIRouter(prefix="/etudiants", tags=["Etudiants"])
 
 
 @router.get("", response_model=list[EtudiantOut], dependencies=manager_only)
-def lister_etudiants(service: EtudiantServiceDep):
+def lister_etudiants(service: ResponsableEtudiantServiceDep):
     return service.list_all()
 
 
@@ -32,10 +30,10 @@ def login_etudiant(body: EtudiantLogin, service: EtudiantServiceDep):
 
 
 @router.put("/{id_etudiant}", dependencies=manager_only, status_code=204)
-def modifier(id_etudiant: int, body: EtudiantUpdate, db: MainDbDep):
-    EtudiantService(db).update(id_etudiant, body)
+def modifier(id_etudiant: int, body: EtudiantUpdate, service: ResponsableEtudiantServiceDep):
+    service.update(id_etudiant, body)
 
 
 @router.delete("/{id_etudiant}", dependencies=manager_only, status_code=204)
-def supprimer(id_etudiant: int, db: MainDbDep):
-    EtudiantService(db).delete(id_etudiant)
+def supprimer(id_etudiant: int, service: ResponsableEtudiantServiceDep):
+    service.delete(id_etudiant)

@@ -1,7 +1,7 @@
 from app.api.responsable import manager_only
 from fastapi import APIRouter
 
-from app.api.deps import AtelierServiceDep, GroupeServiceDep
+from app.api.deps import AtelierServiceDep, GroupeServiceDep, ResponsableAtelierServiceDep
 from app.schemas.atelier import AtelierIn, AtelierOut
 from app.schemas.groupe import GroupeOut
 from app.schemas.inscription import MessageOut
@@ -22,17 +22,17 @@ def lister_groupes(id_atelier: int, service: GroupeServiceDep):
 
 
 @router.post("", status_code=201, dependencies=manager_only)
-def ajouter_atelier(body: AtelierIn, service: AtelierServiceDep):
+def ajouter_atelier(body: AtelierIn, service: ResponsableAtelierServiceDep):
     return {"id_atelier": service.create(body.titre)}
 
 
 @router.put("/{id_atelier}", response_model=MessageOut, dependencies=manager_only)
-def modifier_atelier(id_atelier: int, body: AtelierIn, service: AtelierServiceDep):
+def modifier_atelier(id_atelier: int, body: AtelierIn, service: ResponsableAtelierServiceDep):
     service.rename(id_atelier, body.titre)
     return {"message": "Atelier modifie"}
 
 
 @router.delete("/{id_atelier}", response_model=MessageOut, dependencies=manager_only)
-def supprimer_atelier(id_atelier: int, service: AtelierServiceDep):
+def supprimer_atelier(id_atelier: int, service: ResponsableAtelierServiceDep):
     service.delete(id_atelier)
     return {"message": "Atelier supprime"}

@@ -61,5 +61,12 @@ export function management(key) {
         body: JSON.stringify(body),
       });
     },
+    setGroupStatus(id, status) {
+      return request(`/groupes/${id}/status`, {
+        headers,
+        method: "PUT",
+        body: JSON.stringify({ status }),
+      });
+    },
   };
 }

@@ -10,6 +10,8 @@ import {
   Pencil,
   Trash2,
   RefreshCw,
+  Lock,
+  LockOpen,
   X,
   Box,
   Cpu,
@@ -120,6 +122,18 @@ export default function Responsable({ initial, client, logout }) {
       await refresh(
         modal.remove ? "Suppression effectuée." : "Enregistrement effectué.",
       );
+    } catch (error) {
+      setMessage({ type: "error", text: error.message });
+      setBusy(false);
+    }
+  }
+
+  async function toggleGroupStatus(row) {
+    const status = row.status === "OUVERT" ? "FERMEE" : "OUVERT";
+    setBusy(true);
+    try {
+      await client.setGroupStatus(row.id_groupe, status);
+      await refresh(status === "FERMEE" ? "Inscriptions closes." : "Groupe ouvert.");
     } catch (error) {
       setMessage({ type: "error", text: error.message });
       setBusy(false);
@@ -242,6 +256,16 @@ export default function Responsable({ initial, client, logout }) {
                         : "—"}
                 </span>
                 <div className="actions">
+                  {group && (
+                    <button
+                      disabled={busy}
+                      title={r.status === "OUVERT" ? "Fermer le groupe" : "Ouvrir le groupe"}
+                      aria-label={(r.status === "OUVERT" ? "Fermer " : "Ouvrir ") + nameOf(r)}
+                      onClick={() => toggleGroupStatus(r)}
+                    >
+                      {r.status === "OUVERT" ? <Lock /> : <LockOpen />}
+                    </button>
+                  )}
                   <button
                     disabled={busy}
                     title="Modifier"

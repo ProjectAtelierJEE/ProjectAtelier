@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.deps import InscriptionServiceDep
-from app.schemas.inscription import InscriptionRequest, InscriptionResult, MessageOut
+from app.schemas.inscription import AnnulationRequest, InscriptionRequest, InscriptionResult, MessageOut
 
 router = APIRouter(prefix="/inscriptions", tags=["Inscriptions"])
 
@@ -13,7 +13,7 @@ def inscrire(body: InscriptionRequest, service: InscriptionServiceDep):
 
 
 @router.post("/annuler", response_model=MessageOut)
-def annuler(body: InscriptionRequest, service: InscriptionServiceDep):
+def annuler(body: AnnulationRequest, service: InscriptionServiceDep):
     """Fonctionnalité 5: cancel. The first waiting student is promoted in the same transaction."""
     service.annuler(body.id_inscription)
     return {"message": "Inscription annulee"}

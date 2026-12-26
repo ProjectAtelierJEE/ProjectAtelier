@@ -1,12 +1,17 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class InscriptionRequest(BaseModel):
-    id_inscription: int | None = None
-    id_etudiant: int | None = None
-    id_groupe: int | None = None
+    id_etudiant: int = Field(gt=0)
+    id_groupe: int = Field(gt=0)
+
+
+class AnnulationRequest(BaseModel):
+    id_inscription: int = Field(gt=0)
+
+
 class InscriptionResult(BaseModel):
     statut: str  # CONFIRMEE or EN_ATTENTE
 

@@ -15,15 +15,17 @@ logging.basicConfig(level=logging.INFO)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    main_db, etudiant_db = init_databases(settings)
+    main_db, etudiant_db, responsable_db = init_databases(settings)
     app.state.main_db = main_db
     app.state.etudiant_db = etudiant_db
+    app.state.responsable_db = responsable_db
     app.state.db = main_db
     try:
         yield
     finally:
         main_db.close()
         etudiant_db.close()
+        responsable_db.close()
 
 
 def create_app() -> FastAPI:

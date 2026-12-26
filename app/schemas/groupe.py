@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -12,6 +14,10 @@ class GroupeCreate(BaseModel):
 
 class CapaciteIn(BaseModel):
     capacite: int = Field(gt=0)
+
+
+class GroupeStatusIn(BaseModel):
+    status: Literal["OUVERT", "FERMEE"]
 
 
 class GroupeOut(BaseModel):
