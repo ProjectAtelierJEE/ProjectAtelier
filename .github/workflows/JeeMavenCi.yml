@@ -28,10 +28,11 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'   # match your pom.xml
+          java-version: '21'   # match your pom.xml
           cache: maven
 
       - name: Build and test
+        working-directory: backend_jee
         run: mvn -B verify
 
   merge:
