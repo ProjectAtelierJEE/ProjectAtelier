@@ -1,0 +1,60 @@
+name: CI - test and merge
+
+on:
+  push:
+    branches:
+      - 'review/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Test the branch combined with the latest main, not the branch alone
+      - name: Merge latest main locally
+        run: |
+          git -c user.name=ci -c user.email=ci@example.com \
+            merge --no-edit origin/main
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'   # match your pom.xml
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B verify
+
+  merge:
+    needs: test   # runs only if the tests passed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Open the pull request if needed
+        run: |
+          count=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length')
+          if [ "$count" = "0" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Review: $BRANCH" \
+              --body "Opened automatically after the tests passed."
+          fi
+
+      - name: Merge the tested commit
+        run: |
+          gh pr merge "$BRANCH" --merge --delete-branch \
+            --match-head-commit "$GITHUB_SHA"
