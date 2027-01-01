@@ -32,7 +32,7 @@ jobs:
           cache: maven
 
       - name: Build and test
-        working-directory: ./backend_jee
+        working-directory: backend_jee
         run: mvn -B verify
 
   merge:
