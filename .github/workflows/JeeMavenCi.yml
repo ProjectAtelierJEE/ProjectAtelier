@@ -3,7 +3,7 @@ name: CI - test and merge
 on:
   push:
     branches:
-      - '**'
+      - 'review/**'
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'   # match your pom.xml
+          java-version: '21'   # match your pom.xml
           cache: maven
 
       - name: Build and test
