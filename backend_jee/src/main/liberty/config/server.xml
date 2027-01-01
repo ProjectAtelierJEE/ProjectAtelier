@@ -21,6 +21,24 @@
     <keyStore password=""/> 
     -->
 
+  <library id="OracleLib">
+    <fileset dir="${server.config.dir}/jdbc" includes="ojdbc17.jar" />
+  </library>
+
+
+  <dataSource id="fablabEtudiant" jndiName="jdbc/fablabEtudiant">
+    <jdbcDriver libraryRef="OracleLib" />
+    <properties.oracle URL="jdbc:oracle:thin:@//${env.DB_DSN}" user="${env.ETUDIANT_DB_USER}"
+      password="${env.ETUDIANT_DB_PASSWORD}" />
+    <connectionManager maxPoolSize="10" minPoolSize="1" />
+  </dataSource>
+
+  <dataSource id="fablab_responsable" jndiName="jdbc/fablabResponsable">
+    <jdbcDriver libraryRef="OracleLib" />
+    <properties.oracle URL="jdbc:oracle:thin:@//${env.DB_DSN}" user="${RESPONSABLE_DB_USER}"
+      password="${env.RESPONSABLE_DB_PASSWORD}" />
+    <connectionManager maxPoolSize="5" minPoolSize="1" />
+  </dataSource>
   <!--For
   a user registry configuration, configure your user registry. For example, configure a basic user
   registry using the
@@ -34,6 +52,11 @@
         <user name="yourUserName" password="" />
         -->
   </basicRegistry>
+
+
+  <keyStore id="defaultKeyStore" password="${.env.KEYSTORE_PASSWORD}" />
+
+  <ltpa keysPassword="${env.LTPA_KEYS_PASSWORD}" />
 
   <!-- To access this server from a remote client add a host attribute to the following element,
   e.g. host="*" -->
