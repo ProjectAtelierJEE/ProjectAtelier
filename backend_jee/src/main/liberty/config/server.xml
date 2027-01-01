@@ -43,8 +43,8 @@
   <applicationManager autoExpand="true" />
 
   <!-- Configures the application on a specified context root -->
-  <webApplication contextRoot="/backend-jee" location="backend-jee.war" />
+  <webApplication contextRoot="/" location="backend-jee.war" />
 
   <!-- Default SSL configuration enables trust for default certificates from the Java runtime -->
-  <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
+  <!-- <ssl id="defaultSSLConfig" trustDefaultCerts="true" /> -->
 </server>
