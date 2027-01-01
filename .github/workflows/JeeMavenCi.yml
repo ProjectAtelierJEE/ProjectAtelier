@@ -3,7 +3,7 @@ name: CI - test and merge
 on:
   push:
     branches:
-      - 'review/**'
+      - '**'
 
 concurrency:
   group: ci-${{ github.ref }}
