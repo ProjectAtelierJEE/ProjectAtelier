@@ -14,4 +14,17 @@
     </properties>
   </persistence-unit>
 
+
+  <persistence-unit name="fablab_responsable" transaction-type="JTA">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+    <jta-data-source>jdbc/fablabResponsable</jta-data-source>
+    <class>com.project.rest.entity.Atelier</class>
+    <exclude-unlisted-classes>true</exclude-unlisted-classes>
+    <properties>
+      <property name="hibernate.hbm2ddl.auto" value="validate" />
+      <property name="hibernate.default_schema" value="PROJECTATELIERDB" />
+      <property name="hibernate.show_sql" value="true" />
+    </properties>
+  </persistence-unit>
+
 </persistence>
