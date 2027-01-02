@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 // Dit à JPA que cette classe représente une table de la base de données.
 @Entity
 // Donne le nom exact de la table dans Oracle : INSCRIPTIONS.
-@Table(name = "INSCRIPTIONS")
+@Table(name = "INSCRIPTIONS" , schema = "PROJECTATELIERDB")
 // Déclare la classe publique Inscription (la demande d'un étudiant pour un groupe).
 public class Inscription {
 

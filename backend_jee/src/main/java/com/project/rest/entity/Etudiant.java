@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 // Dit à JPA que cette classe représente une table de la base de données.
 @Entity
 // Donne le nom exact de la table dans Oracle : ETUDIANTS.
-@Table(name = "ETUDIANTS")
+@Table(name = "ETUDIANTS" , schema = "PROJECTATELIERDB")
 // Déclare la classe publique Etudiant (une ligne par étudiant inscrit sur la plateforme).
 public class Etudiant {
 
