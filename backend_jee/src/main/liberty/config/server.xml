@@ -6,6 +6,7 @@
     <feature>jakartaee-11.0</feature>
     <feature>microProfile-7.1</feature>
     <feature>jdbc-4.3</feature>
+    <feature>cdi-4.1</feature>
     <feature>jndi-1.0</feature>
   </featureManager>
 
