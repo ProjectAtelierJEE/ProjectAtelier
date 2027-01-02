@@ -6,12 +6,13 @@
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
     <jta-data-source>jdbc/fablabEtudiant</jta-data-source>
     <class>com.project.rest.entity.Atelier</class>
+    <class>com.project.rest.entity.Etudiant</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
-    <properties>
-      <property name="hibernate.hbm2ddl.auto" value="validate" />
-      <property name="hibernate.default_schema" value="PROJECTATELIERDB" />
-      <property name="hibernate.show_sql" value="true" />
-    </properties>
+    <!-- <properties> -->
+    <!--   <property name="hibernate.hbm2ddl.auto" value="validate" /> -->
+    <!--   <property name="hibernate.default_schema" value="PROJECTATELIERDB" /> -->
+    <!--   <property name="hibernate.show_sql" value="true" /> -->
+    <!-- </properties> -->
   </persistence-unit>
 
 
@@ -19,12 +20,13 @@
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
     <jta-data-source>jdbc/fablabResponsable</jta-data-source>
     <class>com.project.rest.entity.Atelier</class>
+    <class>com.project.rest.entity.Etudiant</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
-    <properties>
-      <property name="hibernate.hbm2ddl.auto" value="validate" />
-      <property name="hibernate.default_schema" value="PROJECTATELIERDB" />
-      <property name="hibernate.show_sql" value="true" />
-    </properties>
+    <!-- <properties> -->
+    <!--   <property name="hibernate.hbm2ddl.auto" value="validate" /> -->
+    <!--   <property name="hibernate.default_schema" value="PROJECTATELIERDB" /> -->
+    <!--   <property name="hibernate.show_sql" value="true" /> -->
+    <!-- </properties> -->
   </persistence-unit>
 
 </persistence>
